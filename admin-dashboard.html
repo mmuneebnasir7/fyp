@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VeritasNet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="nav-brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>VeritasNet Admin</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-info">
+                    <h3>Administrator</h3>
+                    <p>admin@veritasnet.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Manage News</span>
+                </a>
+                <a href="#" class="nav-item" data-section="user-requests">
+                    <i class="fas fa-inbox"></i>
+                    <span>User Requests</span>
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Registered Users</span>
+                </a>
+                <a href="#" class="nav-item" data-section="model">
+                    <i class="fas fa-brain"></i>
+                    <span>ML Model</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="sectionTitle">Dashboard Overview</h1>
+            </div>
+
+            <div class="dashboard-content">
+                <section id="overview-section" class="content-section active">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalUsers">245</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalNews">128</h3>
+                                <p>Published News</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalAnalyses">1,547</h3>
+                                <p>Analyses Performed</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-inbox"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="pendingRequests">12</h3>
+                                <p>Pending Requests</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>New user registration: john@email.com</span>
+                                    <small>2 hours ago</small>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>News submission request received</span>
+                                    <small>3 hours ago</small>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>News article approved and published</span>
+                                    <small>5 hours ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <h3>Model Performance</h3>
+                            <div class="performance-stats">
+                                <div class="perf-item">
+                                    <span>Accuracy</span>
+                                    <strong>95.3%</strong>
+                                </div>
+                                <div class="perf-item">
+                                    <span>Precision</span>
+                                    <strong>94.1%</strong>
+                                </div>
+                                <div class="perf-item">
+                                    <span>Recall</span>
+                                    <strong>96.2%</strong>
+                                </div>
+                                <div class="perf-item">
+                                    <span>F1 Score</span>
+                                    <strong>95.1%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="news-section" class="content-section">
+                    <div class="news-management">
+                        <div class="section-header">
+                            <h2>Manage News Articles</h2>
+                            <button class="btn btn-primary" id="addNewsBtn">
+                                <i class="fas fa-plus"></i> Add News
+                            </button>
+                        </div>
+                        <div id="newsTable" class="data-table"></div>
+                    </div>
+
+                    <div id="newsModal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3 id="newsModalTitle">Add News Article</h3>
+                                <button class="modal-close">&times;</button>
+                            </div>
+                            <form id="newsForm">
+                                <input type="hidden" id="newsId">
+                                <div class="form-group">
+                                    <label for="newsArticleTitle">Title</label>
+                                    <input type="text" id="newsArticleTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newsArticleCategory">Category</label>
+                                    <select id="newsArticleCategory" required>
+                                        <option value="sports">Sports</option>
+                                        <option value="business">Business</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="politics">Politics</option>
+                                        <option value="health">Health</option>
+                                        <option value="entertainment">Entertainment</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newsArticleContent">Content</label>
+                                    <textarea id="newsArticleContent" rows="6" required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save News</button>
+                                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="user-requests-section" class="content-section">
+                    <div class="requests-management">
+                        <h2>User Submission Requests</h2>
+                        <div id="adminRequestsTable" class="data-table"></div>
+                    </div>
+                </section>
+
+                <section id="users-section" class="content-section">
+                    <div class="users-management">
+                        <h2>Registered Users</h2>
+                        <div id="usersTable" class="data-table"></div>
+                    </div>
+                </section>
+
+                <section id="model-section" class="content-section">
+                    <div class="model-management">
+                        <h2>ML Model Training</h2>
+                        
+                        <div class="model-card">
+                            <h3>Upload Training Dataset</h3>
+                            <form id="datasetForm">
+                                <div class="form-group">
+                                    <label for="datasetFile">Select Dataset File (CSV)</label>
+                                    <input type="file" id="datasetFile" accept=".csv" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-upload"></i> Upload & Train Model
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="model-card" id="trainingResults">
+                            <h3>Training Results</h3>
+                            <canvas id="accuracyChart"></canvas>
+                            
+                            <div class="training-metrics">
+                                <div class="metric">
+                                    <span>Accuracy</span>
+                                    <strong id="modelAccuracy">95.3%</strong>
+                                </div>
+                                <div class="metric">
+                                    <span>Precision</span>
+                                    <strong id="modelPrecision">94.1%</strong>
+                                </div>
+                                <div class="metric">
+                                    <span>Recall</span>
+                                    <strong id="modelRecall">96.2%</strong>
+                                </div>
+                                <div class="metric">
+                                    <span>F1 Score</span>
+                                    <strong id="modelF1">95.1%</strong>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-secondary" id="downloadReportBtn">
+                                <i class="fas fa-download"></i> Download Training Report
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

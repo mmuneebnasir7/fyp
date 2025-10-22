@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - VeritasNet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="nav-brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>VeritasNet</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">User</h3>
+                    <p id="userEmail">user@email.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="detector">
+                    <i class="fas fa-search"></i>
+                    <span>News Detector</span>
+                </a>
+                <a href="#" class="nav-item" data-section="history">
+                    <i class="fas fa-history"></i>
+                    <span>My History</span>
+                </a>
+                <a href="#" class="nav-item" data-section="submit">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Submit News</span>
+                </a>
+                <a href="#" class="nav-item" data-section="requests">
+                    <i class="fas fa-tasks"></i>
+                    <span>My Requests</span>
+                </a>
+                <a href="#" class="nav-item" data-section="account">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Account Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="sectionTitle">Fake News Detector</h1>
+            </div>
+
+            <div class="dashboard-content">
+                <section id="detector-section" class="content-section active">
+                    <div class="detector-container">
+                        <div class="detector-card">
+                            <h2>Analyze News Content</h2>
+                            <p>Paste news article text or headline to check authenticity</p>
+                            
+                            <form id="detectorForm">
+                                <div class="form-group">
+                                    <label for="newsText">News Content</label>
+                                    <textarea id="newsText" rows="8" placeholder="Paste news article or headline here..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Analyze News
+                                </button>
+                            </form>
+
+                            <div id="detectorResult" class="detector-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="history-section" class="content-section">
+                    <div class="history-container">
+                        <div class="history-header">
+                            <h2>Analysis History</h2>
+                            <button class="btn btn-secondary" id="clearHistoryBtn">
+                                <i class="fas fa-trash"></i> Clear History
+                            </button>
+                        </div>
+                        <div id="historyList" class="history-list"></div>
+                    </div>
+                </section>
+
+                <section id="submit-section" class="content-section">
+                    <div class="submit-container">
+                        <div class="submit-card">
+                            <h2>Submit News for Review</h2>
+                            <p>Share news content you'd like to publish on VeritasNet</p>
+                            
+                            <form id="submitNewsForm">
+                                <div class="form-group">
+                                    <label for="newsTitle">News Title</label>
+                                    <input type="text" id="newsTitle" required placeholder="Enter news headline">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newsCategory">Category</label>
+                                    <select id="newsCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="business">Business</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="politics">Politics</option>
+                                        <option value="health">Health</option>
+                                        <option value="entertainment">Entertainment</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newsContent">News Content</label>
+                                    <textarea id="newsContent" rows="8" required placeholder="Enter the full news article"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newsSource">Source URL (Optional)</label>
+                                    <input type="url" id="newsSource" placeholder="https://example.com/news">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Submit for Review
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="requests-section" class="content-section">
+                    <div class="requests-container">
+                        <h2>My Submission Requests</h2>
+                        <div id="requestsList" class="requests-list"></div>
+                    </div>
+                </section>
+
+                <section id="account-section" class="content-section">
+                    <div class="account-container">
+                        <div class="account-card">
+                            <h2>Account Settings</h2>
+                            
+                            <form id="accountForm">
+                                <div class="form-group">
+                                    <label for="accountName">Full Name</label>
+                                    <input type="text" id="accountName" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="accountEmail">Email Address</label>
+                                    <input type="email" id="accountEmail" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword">New Password (leave blank to keep current)</label>
+                                    <input type="password" id="newPassword" minlength="6">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmNewPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmNewPassword">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Account
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>
